@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary My Wifey/Mrs.Sistoso💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg, #ffebee, #fff0f5, #f8e1e9);
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+}
+
+.book {
+  width:400px;
+  height:580px;
+  background:#fffafafa;
+  border-radius:35px;
+  box-shadow:0 30px 60px rgba(255,105,180,0.3);
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+  border:2px solid #ffb6c1;
+}
+
+.floating-gif {
+  position:fixed;
+  width:140px;
+  pointer-events:none;
+  animation:floatAround 25s linear infinite;
+  z-index:9999;
+  opacity:0.9;
+}
+
+@keyframes floatAround {
+  0% { top:8%; left:8%; transform:rotate(0deg); }
+  25% { top:12%; left:78%; transform:rotate(10deg); }
+  50% { top:72%; left:82%; transform:rotate(-5deg); }
+  75% { top:78%; left:12%; transform:rotate(8deg); }
+  100% { top:8%; left:8%; transform:rotate(0deg); }
+}
+
+.home-btn {
+  position:absolute;
+  top:18px;
+  right:18px;
+  padding:8px 18px;
+  font-size:14px;
+  border:none;
+  border-radius:30px;
+  background:#ffccd5;
+  color:#ff69b4;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 5px 12px rgba(255,105,180,0.3);
+  transition:0.4s ease;
+  z-index:20;
+}
+.home-btn:hover {
+  background:#ff69b4;
+  color:white;
+  transform:scale(1.1) translateY(-3px);
+  box-shadow:0 12px 25px rgba(255,105,180,0.5);
+}
+
+.cover {
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg, #ff9ec1, #ff69b4);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 30px;
+  z-index:10;
+}
+.cover h1 {
+  font-family:'Great Vibes', cursive;
+  font-size:42px;
+  margin-bottom:20px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+.cover p {
+  font-size:18px;
+  margin:15px 0;
+}
+.cover img {
+  width:160px;
+  height:160px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid white;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  margin:20px 0;
+}
+
+.page {
+  width:100%;
+  height:100%;
+  padding:35px;
+  display:none;
+  overflow-y:auto;
+  background:#fffafafa;
+}
+.page h2 {
+  color:#ff69b4;
+  margin-bottom:20px;
+  font-family:'Great Vibes', cursive;
+  font-size:36px;
+  text-align:center;
+}
+.page p {
+  line-height:1.8;
+  font-size:16px;
+  color:#444;
+  text-align:center;
+}
+.page img.top-img {
+  width:100%;
+  max-height:180px;
+  object-fit:cover;
+  border-radius:25px;
+  margin-bottom:20px;
+  box-shadow:0 8px 20px rgba(255,105,180,0.3);
+}
+
+.top-img[onclick] {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.top-img[onclick]:hover {
+  transform: scale(1.03);
+}
+
+.controls {
+  margin-top:30px;
+  text-align:center;
+}
+.controls button, .cover button {
+  padding:12px 28px;
+  margin:8px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff9ec1,#ff69b4);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(255,105,180,0.4);
+  transition:0.4s ease;
+}
+.controls button:hover, .cover button:hover {
+  transform:translateY(-4px) scale(1.08);
+  box-shadow:0 12px 30px rgba(255,105,180,0.6);
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+.gallery img {
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.15);
+  cursor:pointer;
+  transition: transform 0.4s ease;
+}
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+  z-index:10000;
+  opacity:0;
+  transition: opacity 0.5s ease;
+}
+.modal.show {
+  opacity:1;
+}
+.modal img {
+  max-width:92%;
+  max-height:88%;
+  border-radius:25px;
+  box-shadow:0 0 50px rgba(255,105,180,0.6);
+  transform: scale(0.6);
+  opacity:0;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+}
+.modal.show img {
+  transform: scale(1);
+  opacity:1;
+}
+
+iframe {
+  margin:15px 0;
+  border-radius:15px;
+  width:100%;
+  height:152px;
+  border:none;
+}
+
+#musicOverlay {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(255,255,255,0.7);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+  backdrop-filter: blur(5px);
+}
+#musicOverlay button {
+  padding:18px 50px;
+  font-size:20px;
+  background:#ff69b4;
+  color:white;
+  border:none;
+  border-radius:50px;
+  box-shadow:0 10px 25px rgba(255,105,180,0.5);
+  cursor:pointer;
+  transition:0.3s;
+}
+#musicOverlay button:hover {
+  transform:scale(1.05);
+}
+#musicOverlay p {
+  margin-top:15px;
+  font-size:16px;
+  color:#444;
+  text-align:center;
+  padding:0 20px;
+}
+
+video {
+  width:100%;
+  border-radius:25px;
+  margin:20px 0;
+}
+
+.video-note {
+  font-size:13px;
+  color:#ff69b4;
+  text-align:center;
+  margin-top:-10px;
+  margin-bottom:15px;
+}
+
+@media(max-width:420px){
+  .book { width:96%; height:92vh; }
+}
+</style>
+</head>
+
+<body>
+
+<img src="floating.gif" class="floating-gif">
+
+<div class="book">
+
+<button class="home-btn" onclick="goHome()">🏠💕 Home</button>
+
+<div class="cover" id="cover">
+<h1>Our Monthshary Letter 💖✨</h1>
+<img src="cover.jpg" alt="Our Cute Cover">
+<p>A little surprise for you, my Wifey/Mrs.Sistoso 🥺💕</p>
+<button onclick="openBook()">Open 🫣🌷</button>
+</div>
+
+<div class="page" id="page1">
+<img 
+  src="page1-cute.jpg" 
+  class="top-img" 
+  alt="Cute memory or illustration"
+  onclick="openModal(this.src)"
+>
+<h2>Wifey / Mrs. Sistoso 🌷😘💕</h2>
+<p>
+Happy 2nd MOTMOT po Wifey 😚🌷<br>
+Another Month Has Passed<br>
+Still we're stronger Alot more months to come 😚<br>
+Sorry for making some dumb decisions<br>
+Im Soo Happy And Blessed That We stayed Together Stronger. 😙🌷<br>
+I'll still choose you everyday😊🌷<br>
+I LOVE YOU SOOOOOOOOO MUCH PO WIFEY/MRS.SISTOSO😊😘🌷💖
+</p>
+<div class="controls">
+<button onclick="nextPage(1)">Next ➜ 💕</button>
+</div>
+</div>
+
+<div class="page" id="page2">
+<h2>Adventures 😙💞</h2>
+<p>
+I still remember how everything started.<br>
+The butterflies. The laughs. The late-night talks.<br>
+The small moments. The rides.<br>
+Every memory with you is special to me.<br>
+Those simple moments became my favorite ones because I was with you. 💞
+</p>
+
+<img src="adventure.jpg" style="width:100%;margin:20px 0;border-radius:25px;">
+
+<video autoplay loop playsinline controls>
+  <source src="memory.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<p class="video-note">(On mobile, tap play or the speaker icon to hear the sound ♡)</p>
+
+<div class="controls">
+<button onclick="prevPage(2)">⬅ Back</button>
+<button onclick="nextPage(2)">Next ➜</button>
+</div>
+</div>
+
+<div class="page" id="page3">
+<img 
+  src="page3-heart.jpg" 
+  class="top-img" 
+  alt="Cute thank you illustration"
+  onclick="openModal(this.src)"
+>
+<h2>Page 3 💞💕</h2>
+<p>
+Thank you for your patience. 😘<br>
+Thank you for your understanding. 😚<br>
+Thank you for loving me even on my difficult days.<br>
+Thank you for choosing me every single day.<br>
+I promise to love you better, treat you better, and grow with you and God Centered. 💞💖
+</p>
+<div class="controls">
+<button onclick="prevPage(3)">⬅ Back</button>
+<button onclick="nextPage(3)">Next ➜</button>
+</div>
+</div>
+
+<div class="page" id="page4">
+<h2>Our Favorite Songs ☺️💕</h2>
+<div id="musicOverlay">
+  <button onclick="document.getElementById('musicOverlay').style.display='none';">Tap Here to Enable Music 💕▶</button>
+  <p>Click this first, then tap the ▶ on any song below to play! (Songs that always remind me of us ♡)</p>
+</div>
+
+<div style="margin-bottom:18px;">
+  <iframe style="border-radius:15px;" src="https://open.spotify.com/embed/track/1udOOSbJnytCdgvbgYOF5s?utm_source=generator" 
+  width="100%" height="152" frameBorder="0" allowfullscreen="" 
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"></iframe>
+  <p style="font-size:13px; color:#ff69b4; text-align:center;">(Kalapastangan - fitterkarma)</p>
+</div>
+
+<div style="margin-bottom:18px;">
+  <iframe style="border-radius:15px;" src="https://open.spotify.com/embed/track/4rKbm8TTrhTLissRuSFo3Z?utm_source=generator" 
+  width="100%" height="152" frameBorder="0" allowfullscreen="" 
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"></iframe>
+  <p style="font-size:13px; color:#ff69b4; text-align:center;">(Kahit Maputi Na Ang Buhok Ko - Moira Dela Torre)</p>
+</div>
+
+<div style="margin-bottom:18px;">
+  <iframe style="border-radius:15px;" src="https://open.spotify.com/embed/track/1vrd6UOGamcKNGnSHJQlSt?utm_source=generator" 
+  width="100%" height="152" frameBorder="0" allowfullscreen="" 
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share"></iframe>
+  <p style="font-size:13px; color:#ff69b4; text-align:center;">(Love Story - Taylor Swift)</p>
+</div>
+
+<div class="controls">
+<button onclick="prevPage(4)">⬅ Back</button>
+<button onclick="nextPage(4)">Next ➜</button>
+</div>
+</div>
+
+<div class="page" id="page5">
+<h2>Page 5 📸 Our Memories 💖</h2>
+<p>Every picture here holds a memory I will treasure forever. 💖</p>
+<div class="gallery">
+<img src="pic1.jpg" onclick="openModal(this.src)">
+<img src="pic2.jpg" onclick="openModal(this.src)">
+<img src="pic3.jpg" onclick="openModal(this.src)">
+<img src="pic4.jpg" onclick="openModal(this.src)">
+<img src="pic5.jpg" onclick="openModal(this.src)">
+<img src="pic6.jpg" onclick="openModal(this.src)">
+<img src="pic7.jpg" onclick="openModal(this.src)">
+<img src="pic8.jpg" onclick="openModal(this.src)">
+</div>
+<div class="controls">
+<button onclick="prevPage(5)">⬅ Back</button>
+</div>
+</div>
+
+</div>
+
+<div class="modal" id="imageModal" onclick="closeModal()">
+<img id="modalImg" onclick="event.stopPropagation();">
+</div>
+
+<script>
+function openBook(){
+  document.getElementById("cover").style.display="none";
+  document.getElementById("page1").style.display="block";
+}
+
+function nextPage(current){
+  let next = current + 1;
+  if(document.getElementById("page"+next)){
+    document.getElementById("page"+current).style.display="none";
+    document.getElementById("page"+next).style.display="block";
+  }
+}
+
+function prevPage(current){
+  let prev = current - 1;
+  if(document.getElementById("page"+prev)){
+    document.getElementById("page"+current).style.display="none";
+    document.getElementById("page"+prev).style.display="block";
+  }
+}
+
+function goHome(){
+  document.querySelectorAll(".page").forEach(page => page.style.display="none");
+  document.getElementById("cover").style.display="flex";
+}
+
+function openModal(src){
+  const modal = document.getElementById("imageModal");
+  document.getElementById("modalImg").src = src;
+  modal.style.display = "flex";
+  setTimeout(() => modal.classList.add("show"), 10);
+}
+
+function closeModal(){
+  const modal = document.getElementById("imageModal");
+  modal.classList.remove("show");
+  setTimeout(() => modal.style.display = "none", 600);
+}
+</script>
+
+</body>
+</html>
